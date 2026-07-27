@@ -1,0 +1,201 @@
+huayra-about (0.2.11) torbellino; urgency=medium
+
+  * Actualiza link institucionales.
+  * Agrega dependencias de accesibilidad.
+
+ -- Matias De lellis <mati86dl@gmail.com>  Thu, 01 Jul 2021 10:14:14 -0300
+
+huayra-about (0.2.10+nmu2) unstable; urgency=medium
+
+  * Non-maintainer upload.
+  * Agrega dependencia pciutils
+
+ -- Matias De lellis <mati86dl@gmail.com>  Mon, 08 Mar 2021 12:49:06 -0300
+
+huayra-about (0.2.10+nmu1) unstable; urgency=medium
+
+  * Non-maintainer upload.
+  * merge con los archivo de la 0.2.10
+
+ -- Fernando Toledo <ragnarok@docksud.com.ar>  Mon, 01 Mar 2021 13:35:32 -0300
+
+huayra-about (0.2.10) unstable; urgency=medium
+
+  * fix tamaño pantalla
+
+ -- Diego Accorinti <diegoacco@gmail.com>  Thu, 08 Nov 2018 12:19:00 -0300
+
+huayra-about (0.2.9) unstable; urgency=medium
+
+  * nuevo icono para Huayra4
+
+ -- Diego Accorinti <diegoacco@gmail.com>  Tue, 06 Nov 2018 11:01:39 -0300
+
+huayra-about (0.2.8) unstable; urgency=medium
+
+  * plugin placas de red
+
+ -- Diego Accorinti <diegoacco@gmail.com>  Mon, 23 Jul 2018 12:25:32 -0300
+
+huayra-about (0.2.7) unstable; urgency=medium
+
+  * ajustes menores 
+
+ -- Diego Accorinti <diegoacco@gmail.com>  Wed, 16 May 2018 18:50:28 -0300
+
+huayra-about (0.2.6) unstable; urgency=medium
+
+  * nueva estética para Huayra 4
+  * Nuevo botón compartir para copiar datos. (+ usabilidad + accesibilidad)
+  * Información agregada: Discos y particiones del equipo. 
+
+ -- Diego Accorinti <diegoacco@gmail.com>  Wed, 16 May 2018 18:16:53 -0300
+
+huayra-about (0.2.5) unstable; urgency=medium
+
+  * por Fernando Toledo <ragnarok@docksud.com.ar>
+    * Agregando formato del paquete.
+    * Fix lintian warning
+    * Cambio de mantenedor
+
+  * Agregado dependencias: python-gtk2 y python-apt
+
+ -- Pedro Boliche <bolichep@gmail.com>  Fri, 08 Sep 2017 22:34:12 -0300
+
+huayra-about (0.2.4) unstable; urgency=medium
+
+  * cambio boton 'copiar' por 'mas' con popup menu 'copiar'
+
+ -- Pedro Boliche <bolichep@gmail.com>  Thu, 25 Aug 2016 00:30:15 -0300
+
+huayra-about (0.2.3) unstable; urgency=medium
+
+  * reparado boton copiar al portapapeles 
+
+ -- Pedro Boliche <bolichep@gmail.com>  Mon, 22 Aug 2016 22:36:34 -0300
+
+huayra-about (0.2.2) unstable; urgency=medium
+
+  * agregado 'zonda' en control del archivo /etc/huayra_version
+  * cambio cmds lscpu y free por chequeo de /proc/cpuinfo, /proc/meminfo 
+  * cambio read/regex por aptsources(python-apt) para obtener suites
+  * cambio comando uname por llamada os.uname()
+  * cambio comando lsb-release por chequeo de archivo /etc/lsb-release
+
+ -- Pedro Boliche <bolichep@gmail.com>  Fri, 19 Aug 2016 23:58:48 -0300
+
+huayra-about (0.2.1) unstable; urgency=medium
+
+  * agregado 'zonda' en plugin/01versiones
+
+ -- Pedro Boliche <bolichep@gmail.com>  Fri, 19 Aug 2016 02:26:14 -0300
+
+huayra-about (0.2.0) unstable; urgency=medium
+
+  * Rasti (nueva estructura con plugins)
+
+ -- Pedro Boliche <bolichep@gmail.com>  Fri, 19 Aug 2016 02:14:55 -0300
+
+huayra-about (0.1.16) unstable; urgency=medium
+
+  * dummy with rasti-suelto
+
+ -- Pedro Boliche <bolichep@gmail.com>  Thu, 05 Nov 2015 23:40:58 -0300
+
+huayra-about (0.1.14) experimental; urgency=medium
+
+  * Mejoras Memoria RAM y modelo de CPU - Diego Accorinti <diegoacco@gmail.com>
+
+ -- Pedro Boliche <bolichep@gmail.com>  Mon, 28 Sep 2015 19:35:15 -0300
+
+huayra-about (0.1.13) unstable; urgency=medium
+
+  * Cambio de color en web link bg prelight
+
+ -- Pedro Boliche <bolichep@gmail.com>  Wed, 03 Jun 2015 17:57:11 -0300
+
+huayra-about (0.1.12) unstable; urgency=medium
+
+  * Cambio de imagen de fondo.
+  * Cambio de color de texto.
+  * Se agrega información sobre la arquitectura.
+
+ -- Ignacio Juan Martín Benedetti <tranceway@gmail.com>  Wed, 03 Jun 2015 14:18:26 -0300
+
+huayra-about (0.1.11) unstable; urgency=medium
+
+  * Agregado de todas las suites de Debian
+  * Agregado de suite *-proposed
+  * Agregado de suites mate-* y */updates
+  * Ajuste en regex (suites)
+
+ -- Pedro Boliche <bolichep@gmail.com>  Fri, 29 May 2015 05:09:07 -0300
+
+huayra-about (0.1.10) unstable; urgency=medium
+
+  * Fix de CopyRight
+
+ -- Ignacio Juan Martín Benedetti <tranceway@gmail.com>  Tue, 26 May 2015 10:59:14 -0300
+
+huayra-about (0.1.9) unstable; urgency=medium
+
+  * Empaquetado para Huayra
+
+ -- Ignacio Juan Martín Benedetti <tranceway@gmail.com>  Fri, 22 May 2015 14:48:30 -0300
+
+huayra-about (0.1.8) experimental; urgency=medium
+
+  * Add web link bg
+
+ -- Pedro Boliche <bolichep@gmail.com>  Sun, 17 May 2015 00:16:20 -0300
+
+huayra-about (0.1.7) experimental; urgency=medium
+
+  * Mejora en exploracion de sources.list*
+  * Widgets mudados a fijos
+  * Agregado de  tooltips
+  * Agregado web link
+
+ -- Pedro Boliche <bolichep@gmail.com>  Fri, 08 May 2015 20:56:47 -0300
+
+huayra-about (0.1.6) experimental; urgency=medium
+
+  * Agregado al menu Sistema y a Aplicaciones/Huayra (*)
+
+ -- Pedro Boliche <bolichep@gmail.com>  Sun, 03 May 2015 21:24:02 -0300
+
+huayra-about (0.1.5) experimental; urgency=medium
+
+  * Arreglado boton cerrar(?)
+  * Arreglada carga de imagen de fondo
+  * Nueva imagen de fondo temporal
+
+ -- Pedro Boliche <bolichep@gmail.com>  Thu, 30 Apr 2015 02:38:50 -0300
+
+huayra-about (0.1.4) experimental; urgency=medium
+
+  * Transformado a ventana fija
+  * Agregada Imagen de Fondo
+  * Reubicado de botones
+
+ -- Pedro Boliche <bolichep@gmail.com>  Thu, 23 Apr 2015 20:55:35 -0300
+
+huayra-about (0.1.3) experimental; urgency=low
+
+  * Agregada lectura de fuentes en /etc/apt/sources.list.d
+  * Agregado de Boton de Copiar al Portapapeles
+
+ -- Pedro Boliche <bolichep@gmail.com>  Thu, 19 Mar 2015 02:27:33 -0300
+
+huayra-about (0.1.2) experimental; urgency=low
+
+  * Finalmente sin errores de lintian
+
+ -- Pedro Boliche <bolichep@gmail.com>  Tue, 17 Mar 2015 02:51:34 -0300
+
+huayra-about (0.1.1) experimental; urgency=low
+
+  * Inicio del paquete
+
+ -- Pedro Boliche <bolichep@gmail.com>  Mon, 16 Mar 2015 08:34:13 -0300
+

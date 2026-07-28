@@ -11,8 +11,9 @@ import os
 def kernel():
     running_kernel = os.uname()
     kver_label = markup.label_set_markup('Kernel versión')
-    kver_text = markup.text_set_markup(" ".join(running_kernel[3].split()[2:4]))
-
+    #kver_text = markup.text_set_markup(" ".join(running_kernel[3].split()[2:4]))
+    kver_text = markup.text_set_markup(" ".join(running_kernel[3]))#.split()[2:4]))
+ 
     return kver_label, kver_text
 
 

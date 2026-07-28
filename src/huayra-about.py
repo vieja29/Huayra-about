@@ -35,8 +35,7 @@ rasti.load()
 
 
 def button_press(widget, event):
-    #if event.type == gtk.gdk.BUTTON_PRESS:
-    if event.type == gtk.gdk.BUTTON_PRESS:
+    if event.type == Gdk.EventType.BUTTON_PRESS and event.button == 3:
         widget.popup(None, None, None, event.button, event.time)
         return True
     return False
@@ -84,7 +83,10 @@ window.connect("delete-event", on_window_delete_event)
 window.connect("destroy", on_window_destroy)
 window.set_border_width(width // 30)  # 20
 
-vbox = Gtk.VBox(True, spacing=0)
+vbox = Gtk.Box(
+    orientation=Gtk.Orientation.VERTICAL,
+    spacing=0,)
+vbox.set_homogeneous(True)
 
 icon_theme = Gtk.IconTheme.get_default()
 logo = Gtk.Image()
@@ -115,7 +117,7 @@ fixed = Gtk.Fixed()
 #button_close.set_tooltip_text("Cerrar acerca de Huayra")
 
 menu = Gtk.Menu()
-menu_item_copy = Gtk.MenuItem("Copiar al portapapeles")
+menu_item_copy = Gtk.MenuItem(label="Copiar al portapapeles")
 menu_item_copy.set_tooltip_text("Copiar al portapapeles")
 menu.append(menu_item_copy)
 menu_item_copy.connect("activate", menu_item_copy_response, " Texto")

@@ -36,21 +36,23 @@ def found_suites_from_sources():
 
     found = list(set(get_suites(sources)))
 
-    huayra_suites = ['brisa', 'mate-brisa', 'pampero', 'mate-pampero', 'sud', 'zonda', 'torbellino']
+    huayra_suites = ['brisa', 'mate-brisa', 'pampero', 'mate-pampero', 'sud', 'zonda', 'torbellino','norte','Huayra Bonaerense', 'rafaga']
     huayras = []
+    HUAYRA_SUFFIXES = ("","-updates","-proposed",)
+    
     for suite in huayra_suites:
-        found, huayras = proc_found(found, huayras, suite)
-        found, huayras = proc_found(found, huayras, suite + '-updates')
-        found, huayras = proc_found(found, huayras, suite + '-proposed')
+        for suffix in HUAYRA_SUFFIXES:
+            found, huayras = proc_found(found, huayras, suite + suffix)
 
-    deb_suites = ['squeeze', 'oldoldstable', 'wheezy', 'oldstable', 'jessie', 'stable', 'stretch', 'testing', 'sid', 'unstable', 'experimental', 'rc-buggy']
+    deb_suites = ["stable","oldstable","oldoldstable","testing","unstable","experimental",
+        "sid","trixie","bookworm","bullseye","buster","stretch","jessie","wheezy",
+        "squeeze",]
     debians = []
+    DEBIAN_SUFFIXES = ("","-updates","/updates","-proposed-updates",
+        "-backports","-security",)
     for suite in deb_suites:
-        found, debians = proc_found(found, debians, suite)
-        found, debians = proc_found(found, debians, suite + '-updates')
-        found, debians = proc_found(found, debians, suite + '/updates')
-        found, debians = proc_found(found, debians, suite + '-proposed-updates')
-        found, debians = proc_found(found, debians, suite + '-backports')
+        for suffix in DEBIAN_SUFFIXES:
+            found, debians = proc_found(found, debians, suite + suffix)
 
     huayra = ",".join(str(i) for i in huayras)
     debian = ",".join(str(i) for i in debians)
@@ -71,7 +73,8 @@ def check_sources_huayra():
 
 def huayra():
     try:
-        lsb_list = open('/etc/lsb-release').read().replace('\n', '=').split('=')
+        with open('/etc/lsb-release', 'r',encoding='utf-8')as f:
+            lsb_list=f.read().replace('\n', '=').split('=')
     except IOError as e:
         lsb_list = []
     lsb_release = dict(zip(lsb_list[0::2], lsb_list[1::2]))
@@ -83,7 +86,15 @@ def huayra():
     else:
         try:
             huayra_raw_ver = open('/etc/huayra_version', 'r').read()[:-1]
-            if huayra_raw_ver >= "4.0":
+            if huayra_raw_ver == "6.5": 
+                huayra_code_name = 'rafaga'
+            elif huayra_raw_ver == "Huayra Bonaerense":
+                huayra_code_name = 'Rosas'
+            elif huayra_raw_ver == "6.0": 
+                huayra_code_name = 'norte'
+            elif huayra_raw_ver == "5.0":
+                huayra_code_name = 'austral'
+            elif huayra_raw_ver == "4.0":
                 huayra_code_name = 'zonda'
             elif huayra_raw_ver >= "3.0":
                 huayra_code_name = 'sud'
@@ -109,7 +120,8 @@ def huayra():
 def debian():
     base_src_code_name = check_sources_debian()
     try:
-        base_dist_ver = open('/etc/debian_version', 'r').read().split()
+        with open('/etc/debian_version', 'r', encoding='utf-8') as f:
+            base_dist_ver= f.read().split()
     except:
         base_dist_ver = ['']
 

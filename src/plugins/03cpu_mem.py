@@ -12,13 +12,15 @@ from subprocess import Popen, PIPE
 
 
 # Memoria
-memo = open('/proc/meminfo').read().split()
+with open('/proc/meminfo','r',encoding='utf-8') as f:
+    memo = f.read().split()
 mem_label = markup.label_set_markup('Memoria')
 mem_texto = markup.text_set_markup(f"{int(memo[1]) // 1024}MB")
 
 # CPU
 s = ""
-micro = open('/proc/cpuinfo').read()
+with open('/proc/cpuinfo','r',encoding='utf-8') as f:
+    micro =f.read()
 micro = (s.join(micro)).split()
 micro_label = markup.label_set_markup('Microprocesador')
 

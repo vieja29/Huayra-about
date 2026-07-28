@@ -1,4 +1,4 @@
-#! /usr/bin/python
+#! /usr/bin/env python3
 # -*- coding: utf-8 -*-
 # Copyright 2015 - Pedro Boliche <bolichep@gmail.com>
 # Copyright 2015 - Ignacio Juan Martín Benedetti <tranceway@gmail.com>
@@ -162,14 +162,15 @@ if __name__ == '__main__':
 
     parser = argparse.ArgumentParser()
     parser.add_argument('-g', '--gui', help='Muestra una ventana con la información de versión de huayra', action='store_true')
-    parser.add_argument('-t', '--tty', help='Muestra la información de versión de huayra en la terminal', action='store_true', default=True)
+    parser.add_argument('-t','--tty',
+      help='Muestra la información de versión de huayra en la terminal', action='store_true')
     args = parser.parse_args()
 
-
-    if args.gui:
-        window.show_all()
-        Gtk.main()
     if args.tty:
         print(info_table.solo_texto())
+    else:
+        window.show_all()
+        Gtk.main()
+    
 
 

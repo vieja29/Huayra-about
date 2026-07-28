@@ -1,45 +1,58 @@
-# -*- coding: utf-8 -*-
 # Copyright 2015 - Pedro Boliche <bolichep@gmail.com>
+# Copyright 2026 - Ricardo Villar <rvillarbravo@gmail.com>
+#
+# Proyecto: Huayra About
+# Modernización para Python 3.11 y GTK3
+#
 # License: GPLv3 (see http://www.gnu.org/licenses/gpl.html)
+# -*- coding: utf-8 -*-
 
-import gtk
 
-# Table
-table = gtk.Table(6, 2, homogeneous=False)
+import gi
+
+gi.require_version("Gtk", "3.0")
+
+from gi.repository import Gtk
+
+# Tabla
+table = Gtk.Table(n_rows=6, n_columns=2, homogeneous=False)
 table.set_col_spacings(10)
 table.set_row_spacings(10)
+
 table_row = 0
-# cli
-info_version = gtk.Label()  # Fake label to blow markup tags
-salida_cli = ''
+
+# Salida CLI
+info_version = Gtk.Label()
+salida_cli = ""
 
 
 def add_row_to_table(label_label, label_text, row, tooltip="", destino="all"):
-    global table
-    global salida_cli
     global table_row
-    label = gtk.Label()
-    if destino == "all" or destino == "gui":
-        label.set_alignment(1.0, 0.5)  # x right y center
+    global salida_cli
+
+    if destino in ("all", "gui"):
+
+        label = Gtk.Label()
+        label.set_xalign(1.0)
         label.set_markup(label_label)
-        label.set_selectable(False)
-        table.attach(label, 0, 1, table_row, table_row + 1)
-        text = gtk.Label()
-        text.set_alignment(0.0, 0.5)  # x left y center
+
+        text = Gtk.Label()
+        text.set_xalign(0.0)
         text.set_markup(label_text)
-        text.set_selectable(False)
         text.set_tooltip_text(tooltip)
-        text.modify_base(gtk.STATE_PRELIGHT, gtk.gdk.Color('#FAD3B9'))
+
+        table.attach(label, 0, 1, table_row, table_row + 1)
         table.attach(text, 1, 2, table_row, table_row + 1)
+
         table_row += 1
 
-    if destino == "all" or destino == "cli":
-		salida_cli += label_label + ': ' + label_text + '\n'
-		
+    if destino in ("all", "cli"):
+        salida_cli += f"{label_label}: {label_text}\n"
+
+
 def solo_texto():
     info_version.set_markup(salida_cli)
     return info_version.get_text()
-
 """
 info_version.set_markup(
       huayra()[0] + ': ' + huayra()[1] + '\n'

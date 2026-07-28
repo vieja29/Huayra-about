@@ -1,6 +1,10 @@
 #! /usr/bin/python
 # -*- coding: utf-8 -*-
 # Copyleft 2015 - Diego Accorinti (mejoras memoria y modelo de cpu)
+# Copyright 2026 - Ricardo Villar <rvillarbravo@gmail.com>
+#
+# Proyecto: Huayra About
+# Modernización para Python 3.11 y GTK3
 # License: GPLv3 (see http://www.gnu.org/licenses/gpl.html)
 import markup
 import info_table
@@ -10,7 +14,7 @@ from subprocess import Popen, PIPE
 # Memoria
 memo = open('/proc/meminfo').read().split()
 mem_label = markup.label_set_markup('Memoria')
-mem_texto = markup.text_set_markup(str(int(memo[1]) / 1024) + " MB")
+mem_texto = markup.text_set_markup(f"{int(memo[1]) // 1024}MB")
 
 # CPU
 s = ""

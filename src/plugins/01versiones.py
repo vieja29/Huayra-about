@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
 # Copyright 2015 - Pedro Boliche <bolichep@gmail.com>
+# Copyright 2026 - Ricardo Villar <rvillarbravo@gmail.com>
+#
+# Proyecto: Huayra About
+# Modernización para Python 3.11 y GTK3
 # License: GPLv3 (see http://www.gnu.org/licenses/gpl.html)
 import markup
 import info_table

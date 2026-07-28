@@ -3,6 +3,9 @@
 
 """
 Copyright 2015 Ignacio Juan Martín Benedetti <tranceway@gmail.com>
+Copyright 2026 Ricardo Villar <rvillarbravo@gmail.com>
+
+Modernización para Python 3.11
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -16,29 +19,33 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
 """
-import markup
-import info_table
-import os.path
+import os
 import subprocess
 
+import info_table
+import markup
 
-LABEL = u'Arquitectura'
+
+LABEL = "Arquitectura"
 
 
-class Info(object):
-
+class Info:
     @staticmethod
     def text():
-        cmd = ['uname', '-m']
-        process = subprocess.Popen(cmd, stdout=subprocess.PIPE)
-        out, err = process.communicate()
-        info = out.strip()
+        result = subprocess.run(
+            ["uname", "-m"],
+            capture_output=True,
+            text=True,
+            check=True,)
 
-        if os.path.exists('/sys/firmware/efi'):
-            info += ' (modo UEFI)'
+        info = result.stdout.strip()
+
+        if os.path.exists("/sys/firmware/efi"):
+            info += " (modo UEFI)"
         else:
-            info += ' (modo BIOS)'
+            info += " (modo BIOS)"
 
         return info
 
@@ -46,10 +53,12 @@ class Info(object):
     def label():
         return LABEL
 
-if __name__ == '__main__':
-    print '{0}: {1}'.format(Info.label(), Info.text())
 
+if __name__ == "__main__":
+    print(f"{Info.label()}: {Info.text()}")
 else:
-    info_table.add_row_to_table(markup.label_set_markup(Info.label()), markup.text_set_markup(Info.text()), 2, "Arquitectura del sistema.")
-
-    #rint __name__
+    info_table.add_row_to_table(
+        markup.label_set_markup(Info.label()),
+        markup.text_set_markup(Info.text()),
+        2,
+        "Arquitectura del sistema.",)

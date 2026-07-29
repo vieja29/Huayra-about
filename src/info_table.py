@@ -15,8 +15,8 @@ gi.require_version("Gtk", "3.0")
 from gi.repository import Gtk
 
 # Tabla
-table = Gtk.Table(n_rows=6, n_columns=2, homogeneous=False)
-table.set_col_spacings(10)
+table = Gtk.Grid()
+table.set_column_spacings(10)
 table.set_row_spacings(10)
 
 table_row = 0
@@ -41,8 +41,8 @@ def add_row_to_table(label_label, label_text, row, tooltip="", destino="all"):
         text.set_markup(label_text)
         text.set_tooltip_text(tooltip)
 
-        table.attach(label, 0, 1, table_row, table_row + 1)
-        table.attach(text, 1, 2, table_row, table_row + 1)
+        table.attach(label, 0, table_row,1 , 1)
+        table.attach(text, 1, table_row, 1, 1)
 
         table_row += 1
 

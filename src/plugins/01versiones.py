@@ -5,14 +5,17 @@
 # Proyecto: Huayra About
 # Modernización para Python 3.11 y GTK3
 # License: GPLv3 (see http://www.gnu.org/licenses/gpl.html)
+print("1")
 import markup
+print("2")
 import info_table
+print("3")
 import glob
-
+print("4")
 from subprocess import check_output
-
+print("5")
 from aptsources import sourceslist
-
+print("6")
 
 def get_suites(sources):
     suites = []

@@ -1,19 +1,21 @@
 # -*- coding: utf-8 -*-
 # Copyright 2015 - Pedro Boliche <bolichep@gmail.com>
+# Copyright 2026 - Ricardo Villar <rvillarbravo@gmail.com>
+#
+# Proyecto: Huayra About
+# Modernización para Python 3.11 y GTK3
 # License: GPLv3 (see http://www.gnu.org/licenses/gpl.html)
 import markup
 import info_table
 import os
 
-#from subprocess import check_output
-
 
 def kernel():
-    running_kernel = os.uname()
-    kver_label = markup.label_set_markup('Kernel versión')
-    #kver_text = markup.text_set_markup(" ".join(running_kernel[3].split()[2:4]))
-    kver_text = markup.text_set_markup(" ".join(running_kernel[3]))#.split()[2:4]))
- 
+    uname = os.uname()
+
+    kver_label = markup.label_set_markup("Kernel")
+    kver_text = markup.text_set_markup(uname.release)
+
     return kver_label, kver_text
 
 

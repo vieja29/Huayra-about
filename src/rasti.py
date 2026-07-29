@@ -21,11 +21,10 @@ def load():
     for plugin in sorted(PLUGINSPATH.glob("*.py")):
         if plugin.name == "__init__.py":
             continue
-
+        print(f"Cargando: {plugin.name}")
         spec = importlib.util.spec_from_file_location(
             plugin.stem,
-            plugin,
-        )
+            plugin,)
 
         if spec is None or spec.loader is None:
             continue

@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 # Copyright 2015 - Pedro Boliche <bolichep@gmail.com>
 # Copyright 2026 - Ricardo Villar <rvillarbravo@gmail.com>
+# Copyleft 2026 - Ricardo Villar (migración a Python 3.11 y GTK3)
 #
-# Proyecto: Huayra About
-# Modernización para Python 3.11 y GTK3
 # License: GPLv3 (see http://www.gnu.org/licenses/gpl.html)
+
 import markup
 import info_table
 import os
@@ -19,6 +19,12 @@ def kernel():
     return kver_label, kver_text
 
 
-info_table.add_row_to_table(kernel()[0], kernel()[1], 5, "Versión de compilación del kernel")
+kver_label, kver_text = kernel()
 
-#rint __name__
+info_table.add_row_to_table(
+    kver_label,
+    kver_text,
+    5,
+    "Versión del kernel Linux",)
+
+

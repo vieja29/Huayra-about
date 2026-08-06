@@ -1,27 +1,25 @@
-#! /usr/bin/python
+#! /usr/bin/env python3
 # -*- coding: utf-8 -*-
 # Copyleft 2015 - Diego Accorinti (mejoras memoria y modelo de cpu)
 # Copyright 2026 - Ricardo Villar <rvillarbravo@gmail.com>
+# Copyleft 2026 - Ricardo Villar (migración a Python 3.11 y GTK3)
 #
-# Proyecto: Huayra About
-# Modernización para Python 3.11 y GTK3
 # License: GPLv3 (see http://www.gnu.org/licenses/gpl.html)
 import markup
 import info_table
-from subprocess import Popen, PIPE
 
 
 # Memoria
 with open('/proc/meminfo','r',encoding='utf-8') as f:
     memo = f.read().split()
-mem_label = markup.label_set_markup('Memoria')
-mem_texto = markup.text_set_markup(f"{int(memo[1]) // 1024}MB")
+memoria_gb = int(memo[1]) / (1024 * 1024)
+mem_label = markup.label_set_markup('Memoria RAM')
+mem_texto = markup.text_set_markup(f"{memoria_gb:.2f} GB")
 
 # CPU
-s = ""
 with open('/proc/cpuinfo','r',encoding='utf-8') as f:
-    micro =f.read()
-micro = (s.join(micro)).split()
+    micro = f.read()
+micro = micro.split()
 micro_label = markup.label_set_markup('Microprocesador')
 
 x = 0

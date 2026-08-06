@@ -1,17 +1,16 @@
 Source: huayra-about
-Maintainer: Diego Accorinti <diegoacco@gmail.com>
-Section: python
+Maintainer: Ricardo Villar <rvillarbravo@gmail.com>
+Section: utils
 Priority: optional
-Build-Depends: python (>= 2.6.6-3), debhelper (>= 9.0),
-X-Python-Version: >=2.7
+Build-Depends: python3, python3-setuptools, debhelper (>= 13.0), dh-python
 Standards-Version: 3.9.8
-Vcs-Git: https://github.com/HuayraLinux/huayra-about
+Vcs-Git: https://github.com/vieja29/Huayra-about
 
 Package: huayra-about
 Architecture: all
-Depends: ${misc:Depends}, ${python:Depends}, base-files(>=7.1), lsb-release,
- coreutils (>=8.13), procps, util-linux (>=2.20.1), python-gtk2, python-apt,
- wget (>=1.18), pciutils, libgail-common, libcanberra-gtk-module
+Depends: ${misc:Depends}, python3, base-files(>=7.1), lsb-release,
+ coreutils (>=8.13), procps, util-linux (>=2.20.1), python3-gi, gir1.2-gtk-3.0,
+ python3-apt, wget (>=1.18), pciutils, libcanberra-gtk-module
 Description: Acerca de Huayra
  Lista información referida a las versiones de la instalación de
  Huayra, Debian, versión del Kernel, memoria y procesador.

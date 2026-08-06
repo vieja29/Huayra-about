@@ -1,3 +1,22 @@
+# CHANGELOG
+
+Este archivo resume la evolución histórica del proyecto Huayra About.
+
+
+huayra-about (0.3.0) rafaga; urgency=medium
+
+  * Migración completa a Python 3.11.
+  * Port de la interfaz gráfica a GTK3 mediante PyGObject.
+  * Eliminación del código legado de Python 2.
+  * Modernización del cargador dinámico de plugins (Rasti).
+  * Revisión y actualización de todos los plugins.
+  * Compatibilidad con Debian 12 (Bookworm) y Huayra 6.5.
+  * Actualización del sistema de empaquetado Debian.
+  * Revisión de la documentación del proyecto (README, TODO y comentarios del código).
+  * Incorporación de encabezados con atribución histórica y registro de la migración.
+
+ -- Ricardo Villar <rvillarbravo@gmail.com>  Fri, 31 Jul 2026 12:00:00 -0300
+
 huayra-about (0.2.11) torbellino; urgency=medium
 
   * Actualiza link institucionales.

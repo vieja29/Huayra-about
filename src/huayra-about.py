@@ -2,29 +2,35 @@
 # -*- coding: utf-8 -*-
 # Copyright 2015 - Pedro Boliche <bolichep@gmail.com>
 # Copyright 2015 - Ignacio Juan Martín Benedetti <tranceway@gmail.com>
-# Copyleft 2015 - Diego Accorinti (mejoras memoria y modelo de cpu)
-# Copyleft 2018 - Diego Accorinti (cambio diseño Huayra 4 - agregado de información sobre particiones y repositorios al copiar datos para reporte.)
-#Copyright 2026 Ricardo Villar <rvillarbravo@gmail.com>
-
-#Modernización para Python 3.11
-
+# Copyleft 2015 - Diego Accorinti (mejoras de memoria y modelo de CPU)
+# Copyleft 2018 - Diego Accorinti (cambio del diseño para Huayra 4 y agregado de información sobre particiones y repositorios al copiar datos para reportes)
+# Copyright 2026 - Ricardo Villar <rvillarbravo@gmail.com>
+# Copyleft 2026 - Ricardo Villar (migración a Python 3.11 y GTK3)
+#
 # License: GPLv3 (see http://www.gnu.org/licenses/gpl.html)
+"""
+Acerca de Huayra.
 
-import rasti    # automatic plugin load
-import markup
-import info_table  # table to add rows 'crappy(only) plugin api'
+Muestra información del sistema tanto en modo gráfico como
+en la terminal mediante un conjunto de plugins.
+"""
+
+
 import argparse
-import glob
+import os
+from pathlib import Path
+
 import gi
 
 gi.require_version("Gtk", "3.0")
 
 from gi.repository import Gtk, Gdk, GdkPixbuf, GLib
-import os  # k
 
-from subprocess import check_output, Popen, PIPE
+import info_table  # Tabla donde los plugins agregan la información.
+import rasti  # Carga automática de plugins.
 
-APP_PATH = os.path.dirname(os.path.realpath(__file__))
+
+APP_PATH = Path(__file__).resolve().parent
 
 # Cargo plugins
 rasti.load()
@@ -33,55 +39,60 @@ rasti.load()
 # Callbacks
 #
 
-
-def button_press(widget, event):
-    if event.type == Gdk.EventType.BUTTON_PRESS and event.button == 3:
-        widget.popup(None, None, None, event.button, event.time)
-        return True
-    return False
-
-
-def menu_item_copy_response(widget, string):
+def on_copy_clicked(widget):
     set_clipboard(info_table.solo_texto())
+    show_copy_message()
 
 
 def set_clipboard(text):
-    clipboard = Gtk.clipboard_get(gtk.gdk.SELECTION_CLIPBOARD)
-    clipboard.set_text(text)
+    clipboard = Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
+    clipboard.set_text(text, -1)
+    clipboard.store()
 
-
-def on_window_delete_event(widget, event):
+def hide_copy_message():
+    message_label.hide()
     return False
 
-
-def on_window_destroy(widget):
-    Gtk.main_quit()
-    return False
-
-
-def on_close_clicked(widget):
-    Gtk.main_quit()
-    return False
+def show_copy_message():
+    message_label.show()
+    GLib.timeout_add(2000, hide_copy_message)
 
 
-# row -> present
 # gui
 
 window = Gtk.Window()
+css = b"""
+#copy-message {
+    background: #F1F8E9;
+    color: #2E7D32;
+    border: 1px solid #A5D6A7;
+    border-radius: 6px;
+    padding: 6px;
+    font-weight: bold;}
+"""
+
+provider = Gtk.CssProvider()
+provider.load_from_data(css)
+
+Gtk.StyleContext.add_provider_for_screen(
+    Gdk.Screen.get_default(),
+    provider,
+    Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION,)
 window.set_title("Acerca de Huayra")
-window_icon = os.path.join(APP_PATH, 'media', 'huayra-menu-huayra.svg')
-window.set_icon_from_file(window_icon)
+window_icon = APP_PATH  / "media" / "huayra-menu-huayra.svg"
 
-width = 600
-height = 428
+window.set_icon_from_file(str(window_icon))
 
-window.set_default_size(width, height)
+WINDOW_WIDTH = 600
+WINDOW_HEIGHT = 428
+
+window.set_default_size(WINDOW_WIDTH, WINDOW_HEIGHT)
 window.set_resizable(False)
 
 window.set_position(Gtk.WindowPosition.CENTER)
-window.connect("delete-event", on_window_delete_event)
-window.connect("destroy", on_window_destroy)
-window.set_border_width(width // 30)  # 20
+
+window.connect("destroy", Gtk.main_quit)
+window.set_border_width(WINDOW_WIDTH // 30)  # 20
 
 vbox = Gtk.Box(
     orientation=Gtk.Orientation.VERTICAL,
@@ -90,9 +101,10 @@ vbox.set_homogeneous(True)
 
 icon_theme = Gtk.IconTheme.get_default()
 logo = Gtk.Image()
-side = width // 5 * 2 // 5
+side = WINDOW_WIDTH // 5 * 2 // 5
 wish_icon = "applications-huayra"
-emer_icon = window_icon
+fallback_icon = window_icon
+pixbuf = None
 if icon_theme.has_icon(wish_icon):
     pixbuf = icon_theme.load_icon(
         wish_icon,
@@ -100,37 +112,33 @@ if icon_theme.has_icon(wish_icon):
         Gtk.IconLookupFlags.FORCE_SVG,)
 else:
     try:
-        pixbuf = gtk.gdk.pixbuf_new_from_file_at_size(emer_icon, side, side)
+        pixbuf = GdkPixbuf.Pixbuf.new_from_file_at_size(
+            emer_icon, side, side)
 
     except GLib.GError:
         pass
 
-if 'pixbuf' in locals():
+if pixbuf is not None:
     logo.set_from_pixbuf(pixbuf)
 
 
 fixed = Gtk.Fixed()
+button_copy = Gtk.Button(label="Copiar info")
+button_copy.set_size_request(120,36)
+#button_copy.set_relief(Gtk.ReliefStyle.NONE)
+button_copy.connect("clicked", on_copy_clicked)
+fixed.put(button_copy, 470, 320)
 
-#button_close = Gtk.Button(label=" Cerrar ")
-#button_close.connect("clicked", on_close_clicked)
-#button_close.connect_object("clicked", Gtk.Widget.destroy, window)
-#button_close.set_tooltip_text("Cerrar acerca de Huayra")
+button_close = Gtk.Button(label="Salir")
+#2button_close.set_size_request(120,36)
+button_close.connect("clicked", Gtk.main_quit)
+fixed.put(button_close, 510, 370)
 
-menu = Gtk.Menu()
-menu_item_copy = Gtk.MenuItem(label="Copiar al portapapeles")
-menu_item_copy.set_tooltip_text("Copiar al portapapeles")
-menu.append(menu_item_copy)
-menu_item_copy.connect("activate", menu_item_copy_response, " Texto")
-menu_item_copy.show()
-button_menu = Gtk.Button()
+message_label = Gtk.Label(label="✓ Información copiada al portapapeles")
+message_label.set_name("copy-message")
+message_label.hide()
 
-image = Gtk.Image()
-image.set_from_file(os.path.join(APP_PATH, 'media', 'compartir.svg'))
-button_menu.set_image(image)
-button_menu.set_relief(Gtk.ReliefStyle.NONE)
-
-button_menu.connect_object("event", button_press, menu)
-
+fixed.put(message_label, 300, 185)
 
 def draw_background(widget, cr):
     try:
@@ -138,8 +146,8 @@ def draw_background(widget, cr):
             os.path.join(APP_PATH, "media", "huayra-about-background.svg"))
 
         background = background.scale_simple(
-            width,
-            height,
+            WINDOW_WIDTH,
+            WINDOW_HEIGHT,
             GdkPixbuf.InterpType.BILINEAR,)
 
         Gdk.cairo_set_source_pixbuf(cr, background, 0, 0)
@@ -152,8 +160,7 @@ vbox.connect("draw", draw_background)
 
 
 fixed.put(info_table.table, 0, 220)
-fixed.put(button_menu, 490, 320)
-#fixed.put(button_close, 480, 330)
+
 
 vbox.add(fixed)
 
@@ -170,9 +177,10 @@ if __name__ == '__main__':
 
     if args.tty:
         print(info_table.solo_texto())
-    else:
-        window.show_all()
-        Gtk.main()
+        raise SystemExit
+window.show_all()
+message_label.hide()
+Gtk.main()
     
 
 

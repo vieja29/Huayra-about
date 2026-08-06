@@ -1,0 +1,40 @@
+#Nombre de archivo
+TODO.md o en GitHub Issues
+
+# Mejoras para la próxima versión
+
+## Refactorización
+
+- [ ] Evitar llamadas repetidas a `lsblk` en `06hdparticiones.py`, reutilizando la información obtenida.
+- [ ] Evitar consultar dos veces la IP local y la IP pública en `07wifi.py`.
+- [ ] Reemplazar `subprocess.Popen()` por `subprocess.run()` donde sea posible.
+- [ ] Eliminar el uso de `shell=True` en `07wifi.py`.
+- [ ] Homogeneizar todos los plugins para que implementen la misma interfaz (`Info.label()`, `Info.text()`, etc.).
+- [ ] Revisar el manejo de excepciones en todos los plugins.
+- [ ] Agregar anotaciones de tipos (`type hints`) a los módulos principales.
+- [ ] Cargar la imagen de fondo una única vez y reutilizar el `Pixbuf` en lugar de volver a leer el archivo SVG en cada repintado de la ventana.
+
+## Funcionalidad
+
+- [ ] Mostrar el tipo de almacenamiento (SSD, HDD, NVMe, USB) utilizando `lsblk`.
+- [ ] Detectar interfaces de red mediante `ip` o `/sys/class/net` en lugar de depender únicamente de `lspci`.
+- [ ] Mostrar información de IPv6 cuando esté disponible.
+- [ ] Incorporar detección de GPU.
+- [ ] Reescribir `03cpu_mem.py` utilizando la misma estructura `class Info` que el resto de los plugins.
+
+## Interfaz
+
+- [ ] Revisar y emigar a las imagenes de huayra-about-2 
+- [ ] Revisar la consistencia de tooltips en toda la aplicación.
+- [ ] Mejorar la adaptación a distintos tamaños de pantalla.
+- [ ] Evaluar migración a GTK4.
+
+## Integración con el escritorio
+
+- [ ] Evaluar una alternativa a la categoría `Huayra` del archivo `.desktop` que permita mantener la integración con el menú de Huayra sin generar advertencias de `lintian`.
+- [ ] Investigar si existe un archivo `.menu` o un mecanismo específico de Huayra para clasificar aplicaciones sin utilizar categorías no estándar.
+
+## Empaquetado Debian
+
+- [ ] Actualizar `Standards-Version` cuando se adapte el paquete a una versión más reciente de Debian Policy.
+- [ ] Revisar periódicamente el paquete con `lintian` para detectar nuevas recomendaciones de empaquetado.

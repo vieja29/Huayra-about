@@ -61,5 +61,7 @@ debian/huayra-about.postinst.debhelper
 debian/huayra-about.prerm.debhelper
 debian/huayra-about.substvars
 debian/huayra-about/
+debian/.debhelper/
+debian/debhelper-build-stamp
 nohup.out
 

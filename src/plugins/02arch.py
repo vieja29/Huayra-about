@@ -1,32 +1,17 @@
-#! /usr/bin/python
+#! /usr/bin/env python3
 # -*- coding: utf-8 -*-
 
-"""
-Copyright 2015 Ignacio Juan Martín Benedetti <tranceway@gmail.com>
-Copyright 2026 Ricardo Villar <rvillarbravo@gmail.com>
+# Copyright 2015 - Ignacio Juan Martín Benedetti <tranceway@gmail.com>
+# Copyright 2026 - Ricardo Villar <rvillarbravo@gmail.com>
+# Copyleft 2026 - Ricardo Villar (migración a Python 3.11 y GTK3)
+#
+# License: GPLv3 (see http://www.gnu.org/licenses/gpl.html)
 
-Modernización para Python 3.11
 
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program.  If not, see <http://www.gnu.org/licenses/>.
-
-"""
-import os
 import subprocess
-
 import info_table
 import markup
-
+from pathlib import Path
 
 LABEL = "Arquitectura"
 
@@ -42,7 +27,7 @@ class Info:
 
         info = result.stdout.strip()
 
-        if os.path.exists("/sys/firmware/efi"):
+        if Path("/sys/firmware/efi").exists():
             info += " (modo UEFI)"
         else:
             info += " (modo BIOS)"

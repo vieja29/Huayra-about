@@ -1,9 +1,10 @@
 [Desktop Entry]
 Name=Acerca de Huayra
-Comment=Averigua la versión de Huayra
+Comment=Muestra información del sistema Huayra
+Keywords=Huayra;Sistema;Información;Debian;
 Exec=huayra-about --gui
 Icon=huayra-about
 Terminal=false
 Type=Application
-Categories=GTK;Core;System;Huayra;
+Categories=GTK;System;Huayra
 StartupNotify=false

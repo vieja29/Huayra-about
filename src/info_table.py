@@ -1,12 +1,9 @@
+# -*- coding: utf-8 -*-
 # Copyright 2015 - Pedro Boliche <bolichep@gmail.com>
 # Copyright 2026 - Ricardo Villar <rvillarbravo@gmail.com>
-#
-# Proyecto: Huayra About
-# Modernización para Python 3.11 y GTK3
+# Copyleft 2026 - Ricardo Villar (migración a Python 3.11 y GTK3)
 #
 # License: GPLv3 (see http://www.gnu.org/licenses/gpl.html)
-# -*- coding: utf-8 -*-
-
 
 import gi
 
@@ -16,8 +13,8 @@ from gi.repository import Gtk
 
 # Tabla
 table = Gtk.Grid()
-table.set_column_spacings(10)
-table.set_row_spacings(10)
+table.set_column_spacing(10)
+table.set_row_spacing(10)
 
 table_row = 0
 
@@ -26,16 +23,18 @@ info_version = Gtk.Label()
 salida_cli = ""
 
 
-def add_row_to_table(label_label, label_text, row, tooltip="", destino="all"):
+def add_row_to_table(label_label, label_text, row, tooltip="", destino="both"):
+    #'row' se conserva por compatibilidad; la posición la administra table_row.
     global table_row
     global salida_cli
 
-    if destino in ("all", "gui"):
+    if destino in ("both", "gui"):
 
         label = Gtk.Label()
         label.set_xalign(1.0)
         label.set_markup(label_label)
-
+        label.set_tooltip_text(tooltip)
+        
         text = Gtk.Label()
         text.set_xalign(0.0)
         text.set_markup(label_text)
@@ -46,23 +45,12 @@ def add_row_to_table(label_label, label_text, row, tooltip="", destino="all"):
 
         table_row += 1
 
-    if destino in ("all", "cli"):
+    if destino in ("both", "cli"):
         salida_cli += f"{label_label}: {label_text}\n"
 
 
 def solo_texto():
     info_version.set_markup(salida_cli)
     return info_version.get_text()
-"""
-info_version.set_markup(
-      huayra()[0] + ': ' + huayra()[1] + '\n'
-    + debian()[0] + ': ' + debian()[1] + '\n'
-    + arch.Info.label() + ': ' + arch.Info.text() + '\n'
-    + kernel()[2] + ': ' + kernel()[3] + '\n'
-    + mem_label + ': ' + mem_texto + '\n'
-    + micro_label + ': ' + micro_texto + '\n'
-)
-"""
-
 
 #rint __name__

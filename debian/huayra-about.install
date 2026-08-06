@@ -1,1 +1,14 @@
-huayra-about.menu etc/xdg/menus/preferences-merged/
+src/huayra-about.py                 usr/share/huayra-about/
+src/rasti.py                        usr/share/huayra-about/
+src/markup.py                       usr/share/huayra-about/
+src/info_table.py                   usr/share/huayra-about/
+
+src/plugins/*.py                    usr/share/huayra-about/plugins/
+src/media/*                         usr/share/huayra-about/media/
+
+huayra-about.desktop                usr/share/applications/
+src/media/huayra-about.svg          usr/share/icons/hicolor/scalable/apps/
+
+huayra-about.menu                   etc/xdg/menus/preferences-merged/
+
+huayra-about.1                      usr/share/man/man1/

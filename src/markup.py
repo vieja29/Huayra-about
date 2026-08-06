@@ -1,17 +1,26 @@
-#! /usr/bin/python
+#! /usr/bin/env python3
 # -*- coding: utf-8 -*-
 # Copyright 2015 - Pedro Boliche <bolichep@gmail.com>
+# Copyright 2026 - Ricardo Villar <rvillarbravo@gmail.com>
+# Copyleft 2026 - Ricardo Villar (migración a Python 3.11 y GTK3)
+#
 # License: GPLv3 (see http://www.gnu.org/licenses/gpl.html)
 
-label_start_markup = '<span font_style="normal" font_weight="bold" color="black">'
-label_end_markup = '</span>'
-text_start_markup = '<span size="smaller" color="black">'
-text_end_markup = '</span>'
+"""
+Funciones auxiliares para aplicar marcado Pango a las etiquetas GTK.
+"""
 
 
-def label_set_markup(label):
-    return label_start_markup + label + label_end_markup
+LABEL_START_MARKUP = '<span font_style="normal" font_weight="bold" color="black">'
+LABEL_END_MARKUP = '</span>'
+TEXT_START_MARKUP = '<span size="smaller" color="black">'
+TEXT_END_MARKUP = '</span>'
+
+
+
+def label_set_markup(text):
+    return f"{LABEL_START_MARKUP}{str(text)}{LABEL_END_MARKUP}"
 
 
 def text_set_markup(text):
-    return text_start_markup + text + text_end_markup
+    return f"{TEXT_START_MARKUP}{str(text)}{TEXT_END_MARKUP}"

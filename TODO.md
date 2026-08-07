@@ -1,7 +1,6 @@
-#Nombre de archivo
-TODO.md o en GitHub Issues
+# TODO
 
-# Mejoras para la próxima versión
+Mejoras previstas para futuras versiones de Huayra About.
 
 ## Refactorización
 
@@ -11,7 +10,7 @@ TODO.md o en GitHub Issues
 - [ ] Eliminar el uso de `shell=True` en `07wifi.py`.
 - [ ] Homogeneizar todos los plugins para que implementen la misma interfaz (`Info.label()`, `Info.text()`, etc.).
 - [ ] Revisar el manejo de excepciones en todos los plugins.
-- [ ] Agregar anotaciones de tipos (`type hints`) a los módulos principales.
+- [ ] Agregar anotaciones de tipos (*type hints*) a los módulos principales.
 - [ ] Cargar la imagen de fondo una única vez y reutilizar el `Pixbuf` en lugar de volver a leer el archivo SVG en cada repintado de la ventana.
 
 ## Funcionalidad
@@ -24,10 +23,11 @@ TODO.md o en GitHub Issues
 
 ## Interfaz
 
-- [ ] Revisar y emigar a las imagenes de huayra-about-2 
-- [ ] Revisar la consistencia de tooltips en toda la aplicación.
+- [ ] Revisar y migrar a las imágenes de **huayra-about-2**.
+- [ ] Revisar la consistencia de los *tooltips* en toda la aplicación.
 - [ ] Mejorar la adaptación a distintos tamaños de pantalla.
-- [ ] Evaluar migración a GTK4.
+- [ ] Evaluar la migración a GTK4.
+- [ ] Sustituir `Gtk.Fixed` por `Gtk.Grid` o `Gtk.Box` para obtener una interfaz adaptable.
 
 ## Integración con el escritorio
 
@@ -36,5 +36,11 @@ TODO.md o en GitHub Issues
 
 ## Empaquetado Debian
 
-- [ ] Actualizar `Standards-Version` cuando se adapte el paquete a una versión más reciente de Debian Policy.
+- [ ] Actualizar `Standards-Version` cuando el paquete se adapte a una versión más reciente de Debian Policy.
 - [ ] Revisar periódicamente el paquete con `lintian` para detectar nuevas recomendaciones de empaquetado.
+
+## Documentación
+
+- [ ] Documentar la API utilizada por los plugins.
+- [ ] Describir la arquitectura basada en plugins en el README.
+- [ ] Mantener actualizado `CHANGELOG.md` junto con `debian/changelog`.

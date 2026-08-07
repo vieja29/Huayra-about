@@ -3,7 +3,7 @@ Maintainer: Ricardo Villar <rvillarbravo@gmail.com>
 Section: utils
 Priority: optional
 Build-Depends: python3, python3-setuptools, debhelper (>= 13.0), dh-python
-Standards-Version: 3.9.8
+Standards-Version: 4.6.2.0
 Vcs-Git: https://github.com/vieja29/Huayra-about
 
 Package: huayra-about

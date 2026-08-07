@@ -20,6 +20,7 @@ Mejoras previstas para futuras versiones de Huayra About.
 - [ ] Mostrar información de IPv6 cuando esté disponible.
 - [ ] Incorporar detección de GPU.
 - [ ] Reescribir `03cpu_mem.py` utilizando la misma estructura `class Info` que el resto de los plugins.
+- [ ] Incorporar `os_release.sh` para restaurar `/etc/os-release` de Huayra cuando una actualización de Debian sobrescriba la identificación de la distribución.
 
 ## Interfaz
 

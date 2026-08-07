@@ -1,0 +1,9 @@
+PRETTY_NAME="Huayra GNU/Linux 6.5 (rafaga)"
+NAME="Huayra GNU/Linux"
+VERSION_ID="6.5"
+VERSION="6.5 (rafaga)"
+VERSION_CODENAME=rafaga
+ID=huayra
+HOME_URL="https://huayra.educar.gob.ar/"
+SUPPORT_URL="https://www.github.com/HuayraLinux"
+BUG_REPORT_URL="https://www.github.com/HuayraLinux"

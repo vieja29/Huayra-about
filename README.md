@@ -19,6 +19,15 @@ El proyecto fue iniciado en 2015 por Pedro Boliche y contó posteriormente con a
 - Enlace al sitio oficial de Huayra.
 - Salida en modo gráfico o texto.
 
+## Herramienta `os_release.sh`
+
+El proyecto incluye el script `os_release.sh`, una herramienta destinada a restaurar la identificación de **Huayra GNU/Linux** en `/etc/os-release` cuando una actualización de la distribución base Debian reemplaza esa información.
+
+El script verifica que el sistema corresponda a Huayra, comprueba el contenido del archivo descargado y utiliza `dpkg-divert` para preservar el archivo original de Debian antes de instalar la información correspondiente a Huayra.
+
+Actualmente se encuentra como herramienta independiente y su integración con el paquete `huayra-about` queda prevista para una versión futura.
+
+
 ## Captura de pantalla
 
 ![](src/media/screenshot.png)
@@ -38,7 +47,6 @@ En sistemas basados en Debian o Huayra, las dependencias pueden instalarse media
 
 ```bash
 git clone https://github.com/vieja29/Huayra-about.git           
-#git clone https://github.com/rvillarbravo/huayra-about.git
 cd huayra-about
 ```
 

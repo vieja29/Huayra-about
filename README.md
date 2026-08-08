@@ -21,14 +21,40 @@ El proyecto fue iniciado en 2015 por Pedro Boliche y contó posteriormente con a
 
 ## Herramienta `os_release.sh`
 
+
 El proyecto incluye el script `os_release.sh`, una herramienta destinada a restaurar la identificación de **Huayra GNU/Linux** en `/etc/os-release` cuando una actualización de la distribución base Debian reemplaza esa información.
 
 El script verifica que el sistema corresponda a Huayra, comprueba el contenido del archivo descargado y utiliza `dpkg-divert` para preservar el archivo original de Debian antes de instalar la información correspondiente a Huayra.
 
 Actualmente se encuentra como herramienta independiente y su integración con el paquete `huayra-about` queda prevista para una versión futura.
 
+### Uso
 
-## Captura de pantalla
+Dar permisos de ejecución al script:
+
+```bash
+chmod +x os_release.sh
+```
+
+Ejecutarlo:
+
+```bash
+./os_release.sh
+```
+
+El script solicitará privilegios mediante `sudo` cuando sean necesarios.
+
+Antes de modificar `/etc/os-release`, el script verifica que exista un repositorio de Huayra, que el archivo descargado sea válido y que corresponda a Huayra GNU/Linux.
+
+El archivo original proporcionado por Debian se conserva mediante `dpkg-divert` como:
+
+```text
+/etc/os-release.debian
+```
+
+
+
+## Captura de pantalla de Huayra-about
 
 ![](src/media/screenshot.png)
 

@@ -1,3 +1,5 @@
+
+
 # Huayra About
 
 Aplicación gráfica para mostrar información del sistema en Huayra GNU/Linux 6.5.
@@ -5,6 +7,18 @@ Aplicación gráfica para mostrar información del sistema en Huayra GNU/Linux 6
 Huayra About reúne información relevante del sistema en una interfaz gráfica basada en GTK y permite generar un informe en texto plano para copiar al portapapeles o visualizar desde la terminal, facilitando tareas de soporte técnico y diagnóstico.
 
 El proyecto fue iniciado en 2015 por Pedro Boliche y contó posteriormente con aportes de Ignacio Juan Martín Benedetti, Diego Accorinti, Fernando Toledo, Matías De Lellis y otros colaboradores de la comunidad Huayra. Esta versión moderniza la aplicación para Python 3.11 y GTK3, preservando su estructura y funcionamiento originales.
+
+## Proyecto original
+
+Huayra About fue desarrollado originalmente para el proyecto
+Huayra GNU/Linux.
+
+Repositorio oficial:
+
+https://github.com/HuayraLinux/huayra-about
+
+Este repositorio contiene una versión modernizada de Huayra About,actualizada a Python 3.11 y GTK3, junto con mejoras en el
+empaquetado, documentación y compatibilidad con versiones actuales de Huayra y Debian.
 
 ## Características
 
@@ -20,7 +34,6 @@ El proyecto fue iniciado en 2015 por Pedro Boliche y contó posteriormente con a
 - Salida en modo gráfico o texto.
 
 ## Herramienta `os_release.sh`
-
 
 El proyecto incluye el script `os_release.sh`, una herramienta destinada a restaurar la identificación de **Huayra GNU/Linux** en `/etc/os-release` cuando una actualización de la distribución base Debian reemplaza esa información.
 
